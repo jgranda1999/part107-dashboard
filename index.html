@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jonathan’s Part 107 Study Dashboard</title>
+<style>
+:root{--bg:#f3f6f8;--ink:#153247;--muted:#607586;--teal:#087e83;--line:#dce5eb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #efb84c;outline-offset:3px}
+header{background:var(--ink);color:white;padding:36px max(22px,calc((100vw - 1180px)/2));}header small{color:#a7dfdc;letter-spacing:2px;font-weight:700}h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:9px 0}header p{color:#d0dce5;margin:10px 0}
+.wrap{max-width:1224px;margin:auto;padding:24px 22px 60px}.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:22px}.stat,.panel,.session{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.stat strong{font-size:27px;display:block}.muted{color:var(--muted);font-size:13px}progress{width:100%;height:12px;accent-color:var(--teal);margin-top:12px}.layout{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}aside{position:sticky;top:18px}.week{display:block;width:100%;text-align:left;border:0;background:transparent;padding:13px;border-radius:10px;color:var(--ink);margin:4px 0}.week.active{background:#e0f2ef;color:#075b60;box-shadow:inset 3px 0 var(--teal)}.week strong,.week span{display:block}.week span{font-size:12px;color:var(--muted)}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.tools input[type=search]{flex:1;min-width:180px}.button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:600}.primary{background:var(--teal);color:white;border-color:var(--teal)}input:not([type=checkbox]),textarea{border:1px solid #cbd8e2;border-radius:9px;padding:9px 11px;background:#fafcfd;color:var(--ink);width:100%}textarea{resize:vertical;min-height:80px}input[type=checkbox]{width:21px;height:21px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}.session{margin-bottom:14px;padding:0;overflow:hidden}.session.done{border-color:#b1d8cc}.session-head{display:flex;gap:13px;align-items:flex-start;padding:19px 20px}.session-head input{margin:5px 0 0}.session h3{font-size:17px;line-height:1.45;margin:0}.done h3{color:#4d7366}.badge{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px}.session-body{padding:0 20px 20px 54px}.reading{margin:0 0 10px;color:#435c6e}.resources{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 15px}.resources a{display:inline-block;font-size:12px;text-decoration:none;color:#07686e;background:#edf7f6;border:1px solid #d1e8e5;padding:5px 9px;border-radius:7px}.resources a:hover{text-decoration:underline;background:#def0ed}.practice{background:#f5f8fb;border-left:3px solid #9db8c9;padding:10px 13px;margin:12px 0 15px;font-size:14px}.fieldrow{display:grid;grid-template-columns:1fr 130px 130px;gap:12px;align-items:start}label.field{display:block;font-size:12px;font-weight:650;color:var(--muted)}label.field input,label.field textarea{margin-top:5px;font-size:14px;font-weight:400}h2{margin:0 0 3px;font-size:24px}.section-intro{margin:0 0 18px;color:var(--muted);font-size:14px}details.panel{margin-top:20px}summary{cursor:pointer;font-weight:700}details .inside{padding-top:15px}.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.checkline{display:flex;align-items:flex-start;gap:10px;margin:13px 0;font-size:14px}.checkline input{margin-top:3px}.save-status{font-size:12px;margin-top:15px;color:var(--muted)}.empty{text-align:center;padding:45px;background:white;border-radius:14px;color:var(--muted)}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#e3f3eb;color:#28624b;font-size:12px;font-weight:600}.backup-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.notice{padding:12px;background:#f5f8fb;border-radius:9px;font-size:13px;color:var(--muted)}.hide{display:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static}.stats{grid-template-columns:1fr 1fr}.stat:first-child{grid-column:1/-1}nav{display:grid;grid-template-columns:repeat(3,1fr)}.week{padding:9px;font-size:12px}.week span{font-size:10px}.session-body{padding-left:20px}.fieldrow{grid-template-columns:1fr 1fr}.fieldrow .notes{grid-column:1/-1}.exam-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<small>JONATHAN’S FLIGHT PLAN</small>
+<h1>Part 107 study dashboard</h1>
+<p>Your free study resources, daily checklist, notes, and practice scores.</p>
+<span class="pill">Exam goal: January 29–31, 2027</span>
+</header>
+<div class="wrap">
+<section class="stats" aria-label="Study progress">
+<div class="stat"><span class="muted">YOUR PROGRESS</span><strong id="progressText">1 of 31 sessions</strong><progress id="progress" max="31" value="1" aria-label="Sessions completed"></progress></div>
+<div class="stat"><span class="muted">COMPLETION</span><strong id="percent">3%</strong><span class="muted">One session at a time</span></div>
+<div class="stat"><span class="muted">PRACTICE EXAMS ≥85%</span><strong id="examCount">0 / 3</strong><span class="muted">Personal readiness target</span></div>
+</section>
+<div class="layout">
+<aside class="panel">
+<nav id="weeks" aria-label="Study weeks"></nav>
+<button class="button primary" id="next" style="width:100%;margin-top:12px">Go to next unfinished</button>
+<div class="save-status" id="saveStatus" role="status" aria-live="polite">Checking progress storage…</div>
+</aside>
+<main>
+<div class="tools">
+<input id="search" type="search" placeholder="Search topics or dates…" aria-label="Search study sessions">
+<label style="display:flex;align-items:center;gap:7px;font-size:13px"><input id="pending" type="checkbox"> Unfinished only</label>
+</div>
+<h2 id="weekTitle"></h2><p class="section-intro" id="weekIntro"></p>
+<div id="sessions"></div>
+<details class="panel">
+<summary>Exam details & study method</summary>
+<div class="inside">
+<div class="exam-grid">
+<label class="field">Booked exam date<input type="date" data-global="examDate"></label>
+<label class="field">Appointment time<input type="time" data-global="examTime"></label>
+<label class="field">Testing center<input data-global="examCenter" placeholder="Location / address"></label>
+<label class="field">Baseline quiz score (%)<input type="number" min="0" max="100" data-global="baseline"></label>
+</div>
+<p class="notice">Study dates: December 23, 2026–January 31, 2027. Most sessions: 40–45 minutes. Reserve up to two hours for each timed mock. December 24–25 and January 1 are off.</p>
+<p class="muted">Suggested routine: 5 minutes recalling earlier material, 20 minutes learning, 15 minutes practicing, and 5 minutes recording mistakes.</p>
+<p class="muted">FAA guide page references use printed page numbers. The 2016 guide is paired with current FAA/eCFR links for regulations. All linked preparation resources are free; the actual FAA exam fee is separate. The free practice-test provider requests an email address for detailed answer reports.</p>
+</div>
+</details>
+<details class="panel">
+<summary>Readiness checklist & final recap</summary>
+<div class="inside">
+<label class="checkline"><input type="checkbox" data-ready="0"><span>Score at least 85% on three different full-length practice attempts without notes, and explain your answers. This is a study target, not an FAA requirement.</span></label>
+<label class="checkline"><input type="checkbox" data-ready="1"><span>Interpret unfamiliar sectional charts and explain airspace, obstacles, AGL/MSL, and operating rules.</span></label>
+<label class="checkline"><input type="checkbox" data-ready="2"><span>Confirm your appointment, required identification, testing location, and travel arrangements.</span></label>
+<label class="field">My final recap<textarea data-global="recap" placeholder="Rules, chart concepts, and questions to review…" rows="5"></textarea></label>
+</div>
+</details>
+<details class="panel">
+<summary>Mistake log</summary>
+<div class="inside">
+<p class="muted">Include correct guesses. Record the topic, why you missed it, the correct rule/source, a new example, and when you reviewed it.</p>
+<label class="field">Mistakes & follow-up<textarea data-global="mistakes" rows="8" placeholder="Topic / session:&#10;Why I missed it:&#10;Correct rule and source:&#10;New example:&#10;Date rechecked:"></textarea></label>
+</div>
+</details>
+<details class="panel">
+<summary>Backup & restore progress</summary>
+<div class="inside">
+<p class="muted">Your progress is saved only in this browser and is not synced across devices. Use a backup to move your progress to another browser or device, or to keep a copy in case browser storage is cleared.</p>
+<div class="backup-actions"><button class="button" id="makeBackup">Show my backup</button><button class="button" id="copyBackup">Copy backup</button><button class="button primary" id="restore">Restore pasted backup</button></div>
+<label class="field">Progress backup<textarea id="backup" rows="6" placeholder="Show your current backup or paste a previously copied backup here."></textarea></label>
+<p id="backupStatus" class="muted" role="status" aria-live="polite"></p>
+</div>
+</details>
+</main>
+</div>
+</div>
+<script>
+const FAA='https://www.faa.gov/';
+const CFR='https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107';
+const GUIDE=FAA+'sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf';
+const QUIZ='https://www.dronepilotgroundschool.com/part-107-practice-test/';
+const CHART=FAA+'air_traffic/flight_info/aeronav/digital_products/aero_guide/';
+const PEOPLE=FAA+'uas/commercial_operators/operations_over_people';
+const RID=FAA+'uas/getting_started/remote_id';
+const V2='https://www.youtube.com/watch?v=gok_cJQMUdg&t=';
+const rule=(n,label)=>[label,CFR+'/section-107.'+n];
+const guide=(p,label)=>[label,GUIDE+'#page='+(p+8)];
+const quiz=(label='Free practice tests')=>[label,QUIZ];
+const weeks=[
+{title:'Get started',range:'December 23–27',items:[
+['Dec 23','Get organized and measure your starting point','Read the FAA’s First-Time Pilots requirements and application steps.','Confirm your FTN. Take a short Regulations baseline quiz without notes and record your score.',[[ 'FAA: Become a Drone Pilot',FAA+'uas/commercial_operators/become_a_drone_pilot'],quiz('Select: Regulations')]],
+['Dec 26','Pilot responsibilities and visual line of sight','Read the rules for the remote pilot in command, visual line of sight, and visual observers.','Explain the roles of the pilot in command, person using the controls, and visual observer. Make five flashcards.',[rule('19','Remote pilot in command'),rule('31','Visual line of sight'),rule('33','Visual observer'),['Optional: video Part 1','https://www.youtube.com/watch?v=WSkWaYRUF0M']]],
+['Dec 27','Registration, Remote ID and exam logistics','Review which drones must comply with Remote ID, the compliance options, and Step 3: Register your Drone.','Compare standard Remote ID, a broadcast module, and a FRIA. Check January 29–31 test availability by January 3.',[['FAA: Remote ID',RID],['FAA: Registration overview',FAA+'uas/commercial_operators'],['PSI exam scheduling','https://faa.psiexams.com/']]]
+]},
+{title:'Rules & operations',range:'December 28–January 3',items:[
+['Dec 28','Operating limits and right of way','Read every paragraph of the operating-limit and right-of-way rules.','Write altitude, speed, visibility, and cloud-clearance limits from memory. Explain the structure exception and right of way.',[rule('51','Operating limitations'),rule('37','Right of way')]],
+['Dec 29','Night operations and lighting','Review current night-flight requirements and the FAA overview.','Explain training and lighting conditions, airspace authorization, and how night vision affects scanning.',[rule('29','Night operations'),['FAA night / people overview',PEOPLE]]],
+['Dec 30','Operations over people and moving vehicles','Review Categories 1–4 and their limitations, plus the moving-vehicle rule.','Compare the categories and explain the different conditions for flights over people and moving vehicles.',[['FAA: Operations over people',PEOPLE],rule('145','Moving vehicles')]],
+['Dec 31','Emergencies, reporting and waivers','Read the emergency and accident-reporting rules and FAA waiver guidance.','Write two emergency/reporting scenarios and two waiver scenarios. Explain the action and cite the rule.',[rule('21','In-flight emergency'),rule('9','Accident reporting'),['FAA: Waivers',FAA+'uas/commercial_operators/part_107_waivers']]],
+['Jan 2','Rules checkpoint','Take the Regulations and Operations mini-tests and read the explanations.','Aim for 80%+ on the rules quiz. Record misses and correct guesses. January 1 is off; January 3 is catch-up.',[quiz('Select: Regulations + Operations'),['Current Part 107 rules',CFR]]]
+]},
+{title:'Airspace & charts',range:'January 4–10',items:[
+['Jan 4','Airspace classes and authorization','Watch Part 2 from 00:54–20:33. Cross-check printed FAA guide pages 5–6 and the LAANC overview.','Draw Classes B, C, D, E, and G. Explain when authorization is needed.',[['Video: airspace classes',V2+'54'],guide(5,'FAA guide: pp. 5–6'),['FAA: Airspace authorization',FAA+'uas/commercial_operators/part_107_airspace_authorizations']]],
+['Jan 5','Read a sectional chart legend','Study the VFR airport, airspace, and obstruction symbols in the FAA chart guide.','Identify an airport, controlled-airspace boundary, obstacle, and terrain elevation on an example.',[['FAA chart guide',CHART],['Optional: sectional-chart lesson','https://www.dronepilotgroundschool.com/read-sectional-chart/']]],
+['Jan 6','AGL, MSL, terrain and obstacles','Read printed guide pages 68–69, watch Part 2 from 07:50–08:30, and review the altitude rule.','Complete five altitude or obstacle-height examples using the FAA sample figures. State the altitude reference for each number.',[guide(68,'FAA guide: pp. 68–69'),['Video: floors and ceilings',V2+'470'],rule('51','Altitude rule'),['FAA sample questions',FAA+'sites/faa.gov/files/training_testing/testing/test_questions/uag_questions.pdf']]],
+['Jan 7','Airports, runway numbers, traffic and radio','Watch Part 2 at 20:33–30:20 and 40:48–50:00. Skim printed pages 39–41 on radio procedures.','Explain runway numbers and a typical traffic pattern. Recognize radio terminology without assuming you must transmit.',[['Video: runway numbers',V2+'1233'],['Video: traffic patterns',V2+'2448'],guide(39,'FAA guide: pp. 39–41')]],
+['Jan 8','Restrictions, NOTAMs and chart checkpoint','Read printed pages 6–13, focusing on special-use airspace, restrictions, and NOTAMs.','Work 10 chart questions and aim for 8/10 with explanations. January 9–10 is rest or catch-up.',[guide(6,'FAA guide: pp. 6–13'),quiz('Select: Airspace and sectional charts')]]
+]},
+{title:'Weather & safe operations',range:'January 11–17',items:[
+['Jan 11','METARs, TAFs and weather sources','Read printed pages 15–19 on weather observations and forecasts.','Decode one METAR and one TAF. Explain wind, visibility, clouds, and forecast validity.',[guide(15,'FAA guide: pp. 15–19'),['Optional: METAR lesson','https://www.dronepilotgroundschool.com/reading-aviation-routine-weather-metar-report/']]],
+['Jan 12','Weather effects and density altitude','Read printed pages 21–28 and 43. Optionally watch Part 2’s density-altitude chapter from 56:23.','Explain scenarios involving wind/obstructions, thunderstorms or stability, and hot/high conditions.',[guide(21,'FAA guide: pp. 21–28'),guide(43,'FAA guide: p. 43'),['Video: density altitude',V2+'3383']]],
+['Jan 13','Loading, balance and preflight inspections','Read printed pages 29–33 and 71–73.','Explain center of gravity and load factor. Draft a preflight checklist for the aircraft, battery, environment, and crew.',[guide(29,'FAA guide: pp. 29–33'),guide(71,'FAA guide: pp. 71–73')]],
+['Jan 14','Emergencies, people and decisions','Read printed pages 35–37 and 45–50; skim pages 51–55 on decisions and risk.','Explain three decisions involving fatigue, lost situational awareness, or emergencies. Use catch-up time if needed.',[guide(35,'FAA guide: pp. 35–37'),guide(45,'FAA guide: pp. 45–50'),guide(51,'FAA guide: pp. 51–55')]],
+['Jan 15','Weather and operations checkpoint','Take Weather, Loading and performance, and Operations mini-tests. Read explanations.','Record your five weakest topics and the source for each. January 16–17 is rest or catch-up.',[quiz('Select: Weather / Loading / Operations')]]
+]},
+{title:'Practice & review',range:'January 18–24',items:[
+['Jan 18','Repair your weakest rules','Review night rules, operating limits, and Remote ID, prioritizing your mistake log.','Take a Regulations mini-test. Record the correct rule and one fresh example for each miss.',[rule('29','Night rules'),rule('51','Operating limits'),['FAA: Remote ID',RID],quiz('Select: Regulations')]],
+['Jan 19','Repair your weakest chart skills','Revisit printed pages 5–13 and chart symbols you missed.','Take the Airspace and sectional charts mini-test. Explain the reasoning before choosing answers.',[guide(5,'FAA guide: pp. 5–13'),['FAA chart guide',CHART],quiz('Select: Airspace and sectional charts')]],
+['Jan 20','Timed practice exam 1','Start the free full-length practice test. Reserve up to two uninterrupted hours.','Use no notes and only the supplied figures. Save the report and flag correct guesses.',[quiz('Start the full practice test')]],
+['Jan 21','Review mock 1: rules and operations','Use your saved mock-1 report and current FAA rules.','Rework five missed or guessed questions and explain why the alternatives are wrong.',[['Current rules',CFR],['FAA night / people guidance',PEOPLE],quiz('Practice reports / mini-tests')]],
+['Jan 22','Review mock 1: charts and weather','Use your report and printed pages 5–13 for airspace or 15–28 for weather.','Choose the Airspace or Weather mini-test to match your weaker area.',[guide(5,'FAA guide: pp. 5–13'),guide(15,'FAA guide: pp. 15–28'),quiz('Select: Airspace or Weather')]],
+['Jan 23','Timed practice exam 2','Start a new full-length attempt with a different question mix. Reserve up to two hours.','Use the same closed-notes conditions. Save the score and flag guesses. Aim for 85%+.',[quiz('Start the full practice test')]],
+['Jan 24','Review mock 2 and build your recap','Review mock 2 against current rules, the airspace chapter, or weather chapters.','Review misses and guesses. Write a one-page recap from memory, then verify it. Use January 13–14 resources for other topics.',[['Current rules',CFR],guide(5,'Airspace reference'),guide(15,'Weather reference')]]
+]},
+{title:'Final preparation',range:'January 25–31',items:[
+['Jan 25','Fix your two most persistent gaps','Take Most-missed topics or the mini-test for your weakest subject. Verify explanations against FAA sources.','Explain your ten latest misses without looking at answers. Check your PSI confirmation and ID instructions.',[quiz('Select: Most-missed topics'),['Current rules',CFR],['FAA study guide',GUIDE],['PSI appointment instructions','https://faa.psiexams.com/']]],
+['Jan 26','Timed practice exam 3','Start another fresh full-length attempt. Reserve up to two hours.','Save your score and flag guesses. Check whether your three different attempts are all at least 85%.',[quiz('Start the full practice test')]],
+['Jan 27','Repair final gaps','Use your mock-3 report and the mini-tests for topics you missed.','Explain each final error and try another example. If below your readiness target, allow more study time and consider shifting the exam.',[quiz('Topic mini-tests'),['Current rules',CFR],['FAA chart guide',CHART]]],
+['Jan 28','Light consolidation','Review your recap and select a few FAA sample questions on familiar topics.','Review five questions and your mistake log. Avoid a full mock if your exam is January 29.',[['FAA sample questions',FAA+'sites/faa.gov/files/training_testing/testing/test_questions/uag_questions.pdf']]],
+['Day before','Short review and logistics','Review your recap, mistake log, and PSI appointment instructions.','Prepare your ID and confirmation. Check travel time, sleep normally, and keep heavy studying at least 24 hours before the exam.',[['PSI appointment instructions','https://faa.psiexams.com/']]],
+['Jan 29–31','Take the exam on your booked date','Review your confirmed PSI appointment and the FAA application steps for after passing.','Attend if ready. After passing, use your exam ID to resume the IACRA certificate application.',[['PSI appointment','https://faa.psiexams.com/'],['FAA: After the exam',FAA+'uas/commercial_operators/become_a_drone_pilot']]]
+]}
+];
+let serial=0;weeks.forEach((w,wi)=>w.items=w.items.map(a=>({id:'session-'+serial++,week:wi,date:a[0],title:a[1],learn:a[2],practice:a[3],links:a[4]})));
+const all=weeks.flatMap(w=>w.items),KEY='jonathan-part107-dashboard-v1';
+let state={done:{'session-0':true},notes:{},scores:{},minutes:{},global:{},ready:[]},active=0,storageOK=true;
+function valid(v){return v&&v.version===1&&v.state&&typeof v.state==='object'&&!Array.isArray(v.state)}
+function normalized(s){const n={done:{},notes:{},scores:{},minutes:{},global:{},ready:[]};for(const t of all){n.done[t.id]=s.done?.[t.id]===true;for(const k of ['notes','scores','minutes'])n[k][t.id]=typeof s[k]?.[t.id]==='string'?s[k][t.id]:''}for(const k of ['examDate','examTime','examCenter','baseline','recap','mistakes'])n.global[k]=typeof s.global?.[k]==='string'?s.global[k]:'';n.ready=[0,1,2].map(i=>s.ready?.[i]===true);return n}
+try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(valid(v))state=normalized(v.state)}}catch(e){storageOK=false}
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,state}));storageOK=true}catch(e){storageOK=false}$('#saveStatus').textContent=storageOK?'✓ Progress saved in this browser.':'Session-only progress. Use Backup & restore to keep a copy.'}
+function stats(){const done=all.filter(t=>state.done[t.id]).length;$('#progressText').textContent=done+' of '+all.length+' sessions';$('#progress').value=done;$('#percent').textContent=Math.round(done/all.length*100)+'%';const mocks=all.filter(t=>/^Timed practice exam/.test(t.title));$('#examCount').textContent=mocks.filter(t=>state.scores[t.id]!==''&&Number(state.scores[t.id])>=85).length+' / 3';$('#weeks').innerHTML=weeks.map((w,i)=>`<button class="week ${i===active?'active':''}" data-week="${i}" ${i===active?'aria-current="true"':''}><strong>Week ${i+1} · ${esc(w.title)}</strong><span>${esc(w.range)} · ${w.items.filter(t=>state.done[t.id]).length}/${w.items.length} done</span></button>`).join('')}
+function render(){stats();$('#weekTitle').textContent='Week '+(active+1)+': '+weeks[active].title;$('#weekIntro').textContent=weeks[active].range+' · Check off each session and add your notes below.';const term=$('#search').value.toLowerCase().trim(),pending=$('#pending').checked;const items=(term?all:weeks[active].items).filter(t=>(!pending||!state.done[t.id])&&(!term||(t.title+' '+t.date+' '+t.learn).toLowerCase().includes(term)));$('#sessions').innerHTML=items.length?items.map(t=>`<article class="session ${state.done[t.id]?'done':''}" id="${t.id}"><div class="session-head"><input type="checkbox" data-done="${t.id}" aria-label="Complete ${esc(t.date+': '+t.title)}" ${state.done[t.id]?'checked':''}><div><div class="badge">${esc(t.date)}${term?' · Week '+(t.week+1):''}</div><h3>${esc(t.title)}</h3></div></div><div class="session-body"><p class="reading">${esc(t.learn)}</p><div class="resources">${t.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div><div class="practice"><strong>Practice / finish:</strong> ${esc(t.practice)}</div><div class="fieldrow"><label class="field notes">My notes<textarea data-note="${t.id}" placeholder="What I learned, questions, or rules to revisit…">${esc(state.notes[t.id]||'')}</textarea></label><label class="field">Quiz score (%)<input type="number" min="0" max="100" step="0.1" data-score="${t.id}" value="${esc(state.scores[t.id]||'')}" placeholder="Optional"></label><label class="field">Minutes studied<input type="number" min="0" max="1440" data-minutes="${t.id}" value="${esc(state.minutes[t.id]||'')}" placeholder="Optional"></label></div></div></article>`).join(''):'<div class="empty">No matching sessions. Try another search or turn off “Unfinished only.”</div>'}
+function globals(){document.querySelectorAll('[data-global]').forEach(e=>e.value=state.global[e.dataset.global]||'');document.querySelectorAll('[data-ready]').forEach(e=>e.checked=!!state.ready[Number(e.dataset.ready)])}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-week]');if(b){active=Number(b.dataset.week);$('#search').value='';render()}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.done){state.done[el.dataset.done]=el.checked;save();render()}if(el.dataset.ready!==undefined){state.ready[Number(el.dataset.ready)]=el.checked;save()}});
+document.addEventListener('input',e=>{const el=e.target;let changed=false;if(el.dataset.note){state.notes[el.dataset.note]=el.value;changed=true}for(const [attribute,key,max]of [['score','scores',100],['minutes','minutes',1440]])if(el.dataset[attribute]){let v=el.value;if(v!==''&&Number.isFinite(Number(v))){v=String(Math.max(0,Math.min(max,Number(v))));if(el.value!==v)el.value=v}state[key][el.dataset[attribute]]=v;changed=true}if(el.dataset.global){state.global[el.dataset.global]=el.value;changed=true}if(changed){save();stats()}});
+$('#search').addEventListener('input',render);$('#pending').addEventListener('change',render);
+$('#next').onclick=()=>{const t=all.find(t=>!state.done[t.id]);if(!t){$('#saveStatus').textContent='All sessions completed. Review your readiness checklist!';return}active=t.week;$('#search').value='';render();document.getElementById(t.id)?.scrollIntoView({behavior:'smooth',block:'start'})};
+function backup(){return JSON.stringify({version:1,state},null,2)}
+$('#makeBackup').onclick=()=>{$('#backup').value=backup();$('#backupStatus').textContent='Copy this text and keep it somewhere safe.'};
+$('#copyBackup').onclick=async()=>{const box=$('#backup');box.value=backup();try{await navigator.clipboard.writeText(box.value);$('#backupStatus').textContent='Backup copied.'}catch(e){box.focus();box.select();$('#backupStatus').textContent='Select and copy the backup text manually.'}};
+$('#restore').onclick=()=>{try{const v=JSON.parse($('#backup').value);if(!valid(v))throw Error();state=normalized(v.state);globals();save();render();$('#backupStatus').textContent='Progress restored.'}catch(e){$('#backupStatus').textContent='That backup could not be read. Paste a complete backup generated by this dashboard.'}};
+globals();render();save();
+</script>
+</body>
+</html>

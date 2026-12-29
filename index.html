@@ -10,6 +10,13 @@
 header{background:var(--ink);color:white;padding:36px max(22px,calc((100vw - 1180px)/2));}header small{color:#a7dfdc;letter-spacing:2px;font-weight:700}h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:9px 0}header p{color:#d0dce5;margin:10px 0}
 .wrap{max-width:1224px;margin:auto;padding:24px 22px 60px}.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:22px}.stat,.panel,.session{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.stat strong{font-size:27px;display:block}.muted{color:var(--muted);font-size:13px}progress{width:100%;height:12px;accent-color:var(--teal);margin-top:12px}.layout{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}aside{position:sticky;top:18px}.week{display:block;width:100%;text-align:left;border:0;background:transparent;padding:13px;border-radius:10px;color:var(--ink);margin:4px 0}.week.active{background:#e0f2ef;color:#075b60;box-shadow:inset 3px 0 var(--teal)}.week strong,.week span{display:block}.week span{font-size:12px;color:var(--muted)}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.tools input[type=search]{flex:1;min-width:180px}.button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:600}.primary{background:var(--teal);color:white;border-color:var(--teal)}input:not([type=checkbox]),textarea{border:1px solid #cbd8e2;border-radius:9px;padding:9px 11px;background:#fafcfd;color:var(--ink);width:100%}textarea{resize:vertical;min-height:80px}input[type=checkbox]{width:21px;height:21px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}.session{margin-bottom:14px;padding:0;overflow:hidden}.session.done{border-color:#b1d8cc}.session-head{display:flex;gap:13px;align-items:flex-start;padding:19px 20px}.session-head input{margin:5px 0 0}.session h3{font-size:17px;line-height:1.45;margin:0}.done h3{color:#4d7366}.badge{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:3px}.session-body{padding:0 20px 20px 54px}.reading{margin:0 0 10px;color:#435c6e}.resources{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 15px}.resources a{display:inline-block;font-size:12px;text-decoration:none;color:#07686e;background:#edf7f6;border:1px solid #d1e8e5;padding:5px 9px;border-radius:7px}.resources a:hover{text-decoration:underline;background:#def0ed}.practice{background:#f5f8fb;border-left:3px solid #9db8c9;padding:10px 13px;margin:12px 0 15px;font-size:14px}.fieldrow{display:grid;grid-template-columns:1fr 130px 130px;gap:12px;align-items:start}label.field{display:block;font-size:12px;font-weight:650;color:var(--muted)}label.field input,label.field textarea{margin-top:5px;font-size:14px;font-weight:400}h2{margin:0 0 3px;font-size:24px}.section-intro{margin:0 0 18px;color:var(--muted);font-size:14px}details.panel{margin-top:20px}summary{cursor:pointer;font-weight:700}details .inside{padding-top:15px}.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.checkline{display:flex;align-items:flex-start;gap:10px;margin:13px 0;font-size:14px}.checkline input{margin-top:3px}.save-status{font-size:12px;margin-top:15px;color:var(--muted)}.empty{text-align:center;padding:45px;background:white;border-radius:14px;color:var(--muted)}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#e3f3eb;color:#28624b;font-size:12px;font-weight:600}.backup-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.notice{padding:12px;background:#f5f8fb;border-radius:9px;font-size:13px;color:var(--muted)}.hide{display:none}
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static}.stats{grid-template-columns:1fr 1fr}.stat:first-child{grid-column:1/-1}nav{display:grid;grid-template-columns:repeat(3,1fr)}.week{padding:9px;font-size:12px}.week span{font-size:10px}.session-body{padding-left:20px}.fieldrow{grid-template-columns:1fr 1fr}.fieldrow .notes{grid-column:1/-1}.exam-grid{grid-template-columns:1fr}}
+
+.edit-only,body.editing .view-only{display:none!important}body.editing .edit-only{display:block!important}.button:disabled{opacity:.55;cursor:default}
+.mark{width:21px;height:21px;border-radius:6px;border:2px solid #b7c7d2;margin:3px 0 0;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:white;line-height:1}.mark.on{background:var(--teal);border-color:var(--teal)}.mark.off{background:#fafcfd}
+.viewdata{margin:0;display:grid;gap:8px}.viewdata div{font-size:14px}.viewdata dt,.viewgrid dt{font-size:12px;font-weight:650;color:var(--muted)}.viewdata dd,.viewgrid dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.viewgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 10px}.viewmetrics{display:flex;gap:22px;flex-wrap:wrap}.vlist{margin:0 0 14px;padding:0;list-style:none}.vlist li{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:14px}.vlist .mark{margin-top:1px}
+.ownerbar{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}.ownerbar .button{width:100%;margin-top:8px}.error{color:#a33b2f}
+ol.steps{padding-left:20px;font-size:14px;color:#435c6e}ol.steps a{color:#07686e}.tokenform{display:grid;gap:10px;max-width:560px}
+@media(max-width:760px){.viewgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -21,15 +28,22 @@ header{background:var(--ink);color:white;padding:36px max(22px,calc((100vw - 118
 </header>
 <div class="wrap">
 <section class="stats" aria-label="Study progress">
-<div class="stat"><span class="muted">YOUR PROGRESS</span><strong id="progressText">1 of 31 sessions</strong><progress id="progress" max="31" value="1" aria-label="Sessions completed"></progress></div>
-<div class="stat"><span class="muted">COMPLETION</span><strong id="percent">3%</strong><span class="muted">One session at a time</span></div>
-<div class="stat"><span class="muted">PRACTICE EXAMS ≥85%</span><strong id="examCount">0 / 3</strong><span class="muted">Personal readiness target</span></div>
+<div class="stat"><span class="muted">PROGRESS</span><strong id="progressText">—</strong><progress id="progress" max="31" value="0" aria-label="Sessions completed"></progress></div>
+<div class="stat"><span class="muted">COMPLETION</span><strong id="percent">—</strong><span class="muted">One session at a time</span></div>
+<div class="stat"><span class="muted">PRACTICE EXAMS ≥85%</span><strong id="examCount">— / 3</strong><span class="muted">Personal readiness target</span></div>
 </section>
 <div class="layout">
 <aside class="panel">
 <nav id="weeks" aria-label="Study weeks"></nav>
 <button class="button primary" id="next" style="width:100%;margin-top:12px">Go to next unfinished</button>
-<div class="save-status" id="saveStatus" role="status" aria-live="polite">Checking progress storage…</div>
+<div class="save-status" id="saveStatus" role="status" aria-live="polite">Loading progress…</div>
+<div class="ownerbar edit-only">
+<strong style="font-size:13px">Editing as jgranda1999</strong>
+<button class="button primary" id="publish">Publish changes now</button>
+<button class="button hide" id="importLegacy">Use progress saved earlier in this browser</button>
+<button class="button hide" id="overwrite">Overwrite with my version</button>
+<button class="button" id="signout">Sign out</button>
+</div>
 </aside>
 <main>
 <div class="tools">
@@ -37,16 +51,17 @@ header{background:var(--ink);color:white;padding:36px max(22px,calc((100vw - 118
 <label style="display:flex;align-items:center;gap:7px;font-size:13px"><input id="pending" type="checkbox"> Unfinished only</label>
 </div>
 <h2 id="weekTitle"></h2><p class="section-intro" id="weekIntro"></p>
-<div id="sessions"></div>
+<div id="sessions"><div class="empty">Loading progress…</div></div>
 <details class="panel">
 <summary>Exam details & study method</summary>
 <div class="inside">
-<div class="exam-grid">
+<div class="view-only"><dl class="viewgrid" id="examView"></dl></div>
+<div class="edit-only"><div class="exam-grid">
 <label class="field">Booked exam date<input type="date" data-global="examDate"></label>
 <label class="field">Appointment time<input type="time" data-global="examTime"></label>
 <label class="field">Testing center<input data-global="examCenter" placeholder="Location / address"></label>
 <label class="field">Baseline quiz score (%)<input type="number" min="0" max="100" data-global="baseline"></label>
-</div>
+</div></div>
 <p class="notice">Study dates: December 23, 2026–January 31, 2027. Most sessions: 40–45 minutes. Reserve up to two hours for each timed mock. December 24–25 and January 1 are off.</p>
 <p class="muted">Suggested routine: 5 minutes recalling earlier material, 20 minutes learning, 15 minutes practicing, and 5 minutes recording mistakes.</p>
 <p class="muted">FAA guide page references use printed page numbers. The 2016 guide is paired with current FAA/eCFR links for regulations. All linked preparation resources are free; the actual FAA exam fee is separate. The free practice-test provider requests an email address for detailed answer reports.</p>
@@ -55,26 +70,50 @@ header{background:var(--ink);color:white;padding:36px max(22px,calc((100vw - 118
 <details class="panel">
 <summary>Readiness checklist & final recap</summary>
 <div class="inside">
+<div class="view-only" id="readyView"></div>
+<div class="edit-only">
 <label class="checkline"><input type="checkbox" data-ready="0"><span>Score at least 85% on three different full-length practice attempts without notes, and explain your answers. This is a study target, not an FAA requirement.</span></label>
 <label class="checkline"><input type="checkbox" data-ready="1"><span>Interpret unfamiliar sectional charts and explain airspace, obstacles, AGL/MSL, and operating rules.</span></label>
 <label class="checkline"><input type="checkbox" data-ready="2"><span>Confirm your appointment, required identification, testing location, and travel arrangements.</span></label>
 <label class="field">My final recap<textarea data-global="recap" placeholder="Rules, chart concepts, and questions to review…" rows="5"></textarea></label>
 </div>
+</div>
 </details>
 <details class="panel">
 <summary>Mistake log</summary>
 <div class="inside">
+<div class="view-only" id="mistakeView"></div>
+<div class="edit-only">
 <p class="muted">Include correct guesses. Record the topic, why you missed it, the correct rule/source, a new example, and when you reviewed it.</p>
 <label class="field">Mistakes & follow-up<textarea data-global="mistakes" rows="8" placeholder="Topic / session:&#10;Why I missed it:&#10;Correct rule and source:&#10;New example:&#10;Date rechecked:"></textarea></label>
 </div>
+</div>
 </details>
-<details class="panel">
+<div class="edit-only"><details class="panel">
 <summary>Backup & restore progress</summary>
 <div class="inside">
-<p class="muted">Your progress is saved only in this browser and is not synced across devices. Use a backup to move your progress to another browser or device, or to keep a copy in case browser storage is cleared.</p>
+<p class="muted">Published changes are saved to GitHub and visible to everyone. You can also keep a copy here, or paste in a backup from the earlier version of this dashboard.</p>
 <div class="backup-actions"><button class="button" id="makeBackup">Show my backup</button><button class="button" id="copyBackup">Copy backup</button><button class="button primary" id="restore">Restore pasted backup</button></div>
 <label class="field">Progress backup<textarea id="backup" rows="6" placeholder="Show your current backup or paste a previously copied backup here."></textarea></label>
 <p id="backupStatus" class="muted" role="status" aria-live="polite"></p>
+</div>
+</details></div>
+<details class="panel view-only" id="ownerPanel">
+<summary>Owner sign in</summary>
+<div class="inside">
+<p class="muted">Only the GitHub account that owns this dashboard can publish changes.</p>
+<ol class="steps">
+<li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=part107-dashboard&amp;description=Edit+the+Part+107+dashboard&amp;target_name=jgranda1999&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">GitHub’s token page</a> while signed in as jgranda1999.</li>
+<li>Under Repository access, choose <strong>Only select repositories</strong> and pick <strong>part107-dashboard</strong>.</li>
+<li>Check that <strong>Contents</strong> is <strong>Read and write</strong>, then generate the token.</li>
+<li>Paste it below.</li>
+</ol>
+<form class="tokenform" id="tokenForm">
+<label class="field">GitHub access token<input id="token" type="password" autocomplete="off" spellcheck="false" required></label>
+<label class="checkline" style="margin:0"><input id="remember" type="checkbox" checked><span>Keep me signed in on this device</span></label>
+<div><button class="button primary" id="signin" type="submit">Sign in</button></div>
+<p id="tokenStatus" class="muted" role="status" aria-live="polite"></p>
+</form>
 </div>
 </details>
 </main>
@@ -139,25 +178,192 @@ const weeks=[
 ];
 let serial=0;weeks.forEach((w,wi)=>w.items=w.items.map(a=>({id:'session-'+serial++,week:wi,date:a[0],title:a[1],learn:a[2],practice:a[3],links:a[4]})));
 const all=weeks.flatMap(w=>w.items),KEY='jonathan-part107-dashboard-v1';
-let state={done:{'session-0':true},notes:{},scores:{},minutes:{},global:{},ready:[]},active=0,storageOK=true;
+const OWNER='jgranda1999',REPO=OWNER+'/part107-dashboard',BRANCH='data',FILE='progress.json';
+const API='https://api.github.com',CONTENTS=`/repos/${REPO}/contents/${FILE}`;
+const RAW=`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${FILE}`;
+const TOKEN_KEY=KEY+'-token',DRAFT_KEY=KEY+'-draft',AUTOSAVE_MS=15000;
+const examFields=[['examDate','Booked exam date'],['examTime','Appointment time'],['examCenter','Testing center'],['baseline','Baseline quiz score (%)']];
+let state=normalized({done:{'session-0':true}}),active=0,editing=false,token=null,sha=null,updatedAt=null;
+let dirty=false,version=0,publishing=null,timer=null,conflict=false,lastLoad=0,legacy=null;
+
 function valid(v){return v&&v.version===1&&v.state&&typeof v.state==='object'&&!Array.isArray(v.state)}
 function normalized(s){const n={done:{},notes:{},scores:{},minutes:{},global:{},ready:[]};for(const t of all){n.done[t.id]=s.done?.[t.id]===true;for(const k of ['notes','scores','minutes'])n[k][t.id]=typeof s[k]?.[t.id]==='string'?s[k][t.id]:''}for(const k of ['examDate','examTime','examCenter','baseline','recap','mistakes'])n.global[k]=typeof s.global?.[k]==='string'?s.global[k]:'';n.ready=[0,1,2].map(i=>s.ready?.[i]===true);return n}
-try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(valid(v))state=normalized(v.state)}}catch(e){storageOK=false}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,state}));storageOK=true}catch(e){storageOK=false}$('#saveStatus').textContent=storageOK?'✓ Progress saved in this browser.':'Session-only progress. Use Backup & restore to keep a copy.'}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let sess=null;try{sess=sessionStorage}catch(e){}
+let local=null;try{local=localStorage}catch(e){}
+const store={get(k,s=local){try{return s.getItem(k)}catch(e){return null}},set(k,v,s=local){try{s.setItem(k,v)}catch(e){}},del(k,s=local){try{s.removeItem(k)}catch(e){}}};
+function readLocal(k){try{const v=JSON.parse(store.get(k)||'null');return valid(v)?v:null}catch(e){return null}}
+function status(msg,err=false){const el=$('#saveStatus');el.textContent=msg;el.classList.toggle('error',err)}
+function fromB64(b){const bin=atob(b.replace(/\s/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+function toB64(t){const bytes=new TextEncoder().encode(t);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin)}
+
+async function gh(path,{method='GET',auth,body}={}){
+  const headers={Accept:'application/vnd.github+json'};
+  if(auth)headers.Authorization='Bearer '+auth;
+  if(body)headers['Content-Type']='application/json';
+  const res=await fetch(API+path,{method,headers,cache:'no-store',body:body?JSON.stringify(body):undefined});
+  if(!res.ok){let msg='';try{msg=(await res.json()).message||''}catch(e){}const err=new Error(msg||('GitHub returned '+res.status));err.status=res.status;throw err}
+  return res.json();
+}
+async function fetchRemote(auth){
+  const f=await gh(`${CONTENTS}?ref=${BRANCH}`,{auth});
+  const v=JSON.parse(fromB64(f.content));
+  if(!valid(v))throw new Error('The published progress could not be read.');
+  return {v,sha:f.sha};
+}
+function applyRemote(v){state=normalized(v.state);updatedAt=typeof v.updatedAt==='string'?v.updatedAt:null}
+function updatedText(){const d=updatedAt&&new Date(updatedAt);return d&&!isNaN(d)?'Last updated '+d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'.':''}
+function viewStatus(){status(('View only. '+updatedText()).trim())}
+
+async function loadView(){
+  lastLoad=Date.now();
+  let v=null;
+  try{v=(await fetchRemote()).v}catch(e){
+    try{const r=await fetch(RAW,{cache:'no-store'});if(r.ok){const j=await r.json();if(valid(j))v=j}}catch(e2){}
+  }
+  if(editing)return;
+  if(v){applyRemote(v);render();globals();viewStatus()}
+  else{render();globals();status('Could not load the latest progress. Refresh to try again.',true)}
+}
+
 function stats(){const done=all.filter(t=>state.done[t.id]).length;$('#progressText').textContent=done+' of '+all.length+' sessions';$('#progress').value=done;$('#percent').textContent=Math.round(done/all.length*100)+'%';const mocks=all.filter(t=>/^Timed practice exam/.test(t.title));$('#examCount').textContent=mocks.filter(t=>state.scores[t.id]!==''&&Number(state.scores[t.id])>=85).length+' / 3';$('#weeks').innerHTML=weeks.map((w,i)=>`<button class="week ${i===active?'active':''}" data-week="${i}" ${i===active?'aria-current="true"':''}><strong>Week ${i+1} · ${esc(w.title)}</strong><span>${esc(w.range)} · ${w.items.filter(t=>state.done[t.id]).length}/${w.items.length} done</span></button>`).join('')}
-function render(){stats();$('#weekTitle').textContent='Week '+(active+1)+': '+weeks[active].title;$('#weekIntro').textContent=weeks[active].range+' · Check off each session and add your notes below.';const term=$('#search').value.toLowerCase().trim(),pending=$('#pending').checked;const items=(term?all:weeks[active].items).filter(t=>(!pending||!state.done[t.id])&&(!term||(t.title+' '+t.date+' '+t.learn).toLowerCase().includes(term)));$('#sessions').innerHTML=items.length?items.map(t=>`<article class="session ${state.done[t.id]?'done':''}" id="${t.id}"><div class="session-head"><input type="checkbox" data-done="${t.id}" aria-label="Complete ${esc(t.date+': '+t.title)}" ${state.done[t.id]?'checked':''}><div><div class="badge">${esc(t.date)}${term?' · Week '+(t.week+1):''}</div><h3>${esc(t.title)}</h3></div></div><div class="session-body"><p class="reading">${esc(t.learn)}</p><div class="resources">${t.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div><div class="practice"><strong>Practice / finish:</strong> ${esc(t.practice)}</div><div class="fieldrow"><label class="field notes">My notes<textarea data-note="${t.id}" placeholder="What I learned, questions, or rules to revisit…">${esc(state.notes[t.id]||'')}</textarea></label><label class="field">Quiz score (%)<input type="number" min="0" max="100" step="0.1" data-score="${t.id}" value="${esc(state.scores[t.id]||'')}" placeholder="Optional"></label><label class="field">Minutes studied<input type="number" min="0" max="1440" data-minutes="${t.id}" value="${esc(state.minutes[t.id]||'')}" placeholder="Optional"></label></div></div></article>`).join(''):'<div class="empty">No matching sessions. Try another search or turn off “Unfinished only.”</div>'}
-function globals(){document.querySelectorAll('[data-global]').forEach(e=>e.value=state.global[e.dataset.global]||'');document.querySelectorAll('[data-ready]').forEach(e=>e.checked=!!state.ready[Number(e.dataset.ready)])}
+const mark=on=>`<span class="mark ${on?'on':'off'}" role="img" aria-label="${on?'Completed':'Not completed'}">${on?'✓':''}</span>`;
+function item(label,value){return `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`}
+function sessionView(t){
+  const notes=state.notes[t.id],score=state.scores[t.id],mins=state.minutes[t.id];
+  if(!notes&&!score&&!mins)return '';
+  return `<dl class="viewdata">${score||mins?`<div class="viewmetrics">${score?item('Quiz score',score+'%'):''}${mins?item('Minutes studied',mins):''}</div>`:''}${notes?item('Notes',notes):''}</dl>`;
+}
+function sessionEdit(t){return `<div class="fieldrow"><label class="field notes">My notes<textarea data-note="${t.id}" placeholder="What I learned, questions, or rules to revisit…">${esc(state.notes[t.id]||'')}</textarea></label><label class="field">Quiz score (%)<input type="number" min="0" max="100" step="0.1" data-score="${t.id}" value="${esc(state.scores[t.id]||'')}" placeholder="Optional"></label><label class="field">Minutes studied<input type="number" min="0" max="1440" data-minutes="${t.id}" value="${esc(state.minutes[t.id]||'')}" placeholder="Optional"></label></div>`}
+function render(){stats();$('#weekTitle').textContent='Week '+(active+1)+': '+weeks[active].title;$('#weekIntro').textContent=weeks[active].range+(editing?' · Check off each session and add your notes below.':'');const term=$('#search').value.toLowerCase().trim(),pending=$('#pending').checked;const items=(term?all:weeks[active].items).filter(t=>(!pending||!state.done[t.id])&&(!term||(t.title+' '+t.date+' '+t.learn).toLowerCase().includes(term)));$('#sessions').innerHTML=items.length?items.map(t=>`<article class="session ${state.done[t.id]?'done':''}" id="${t.id}"><div class="session-head">${editing?`<input type="checkbox" data-done="${t.id}" aria-label="Complete ${esc(t.date+': '+t.title)}" ${state.done[t.id]?'checked':''}>`:mark(state.done[t.id])}<div><div class="badge">${esc(t.date)}${term?' · Week '+(t.week+1):''}</div><h3>${esc(t.title)}</h3></div></div><div class="session-body"><p class="reading">${esc(t.learn)}</p><div class="resources">${t.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div><div class="practice"><strong>Practice / finish:</strong> ${esc(t.practice)}</div>${editing?sessionEdit(t):sessionView(t)}</div></article>`).join(''):'<div class="empty">No matching sessions. Try another search or turn off “Unfinished only.”</div>'}
+function globals(){
+  document.querySelectorAll('[data-global]').forEach(e=>e.value=editing?(state.global[e.dataset.global]||''):'');
+  document.querySelectorAll('[data-ready]').forEach(e=>e.checked=editing&&!!state.ready[Number(e.dataset.ready)]);
+  if(editing)return;
+  const g=state.global;
+  $('#examView').innerHTML=examFields.map(([k,l])=>item(l,g[k]||'—')).join('');
+  const labels=[...document.querySelectorAll('[data-ready]')].map(e=>e.nextElementSibling.textContent);
+  $('#readyView').innerHTML=`<ul class="vlist">${labels.map((l,i)=>`<li>${mark(state.ready[i])}<span>${esc(l)}</span></li>`).join('')}</ul><dl class="viewdata">${item('Final recap',g.recap||'Nothing added yet.')}</dl>`;
+  $('#mistakeView').innerHTML=`<dl class="viewdata">${item('Mistakes & follow-up',g.mistakes||'Nothing added yet.')}</dl>`;
+}
+
+function saveDraft(){store.set(DRAFT_KEY,JSON.stringify({version:1,base:sha,state}))}
+function changed(){
+  if(!editing)return;
+  dirty=true;version++;saveDraft();syncButtons();
+  if(conflict)return;
+  status('Unsaved changes. Publishing shortly…');
+  clearTimeout(timer);timer=setTimeout(()=>publish(),AUTOSAVE_MS);
+}
+function syncButtons(){
+  $('#publish').disabled=!dirty||!!publishing||conflict;
+  $('#overwrite').classList.toggle('hide',!conflict);
+  $('#importLegacy').classList.toggle('hide',!legacy||same(legacy,state));
+}
+async function publish(){
+  clearTimeout(timer);
+  if(!editing||!dirty||conflict)return !dirty;
+  if(publishing){await publishing;return dirty?publish():true}
+  const sent=version;
+  const now=new Date().toISOString();
+  const text=JSON.stringify({version:1,updatedAt:now,state},null,2)+'\n';
+  status('Publishing…');
+  publishing=(async()=>{
+    try{
+      const body={message:'Update study progress',content:toB64(text),branch:BRANCH};
+      if(sha)body.sha=sha;
+      const r=await gh(CONTENTS,{method:'PUT',auth:token,body});
+      sha=r.content.sha;updatedAt=now;
+      if(version===sent){dirty=false;store.del(DRAFT_KEY);status(('✓ Published. '+updatedText()).trim())}
+      else{saveDraft();status('Unsaved changes. Publishing shortly…');clearTimeout(timer);timer=setTimeout(()=>publish(),AUTOSAVE_MS)}
+    }catch(e){
+      if(e.status===409||e.status===422){conflict=true;status('Progress was changed somewhere else. Overwrite it with your version, or sign out to see the other one.',true)}
+      else if(e.status===401)status('Your token expired or was revoked. Sign out and sign in with a new token. Your draft is kept here.',true);
+      else if(e.status===403||e.status===404)status('This token cannot write to part107-dashboard. Use a token with Contents: Read and write for that repository. Your draft is kept here.',true);
+      else status('Publishing failed. Your draft is kept on this device. Try Publish changes now.',true);
+    }
+  })();
+  syncButtons();
+  await publishing;publishing=null;syncButtons();
+  return !dirty;
+}
+$('#publish').onclick=()=>publish();
+$('#overwrite').onclick=async()=>{
+  try{sha=(await fetchRemote(token)).sha;conflict=false;saveDraft();await publish()}
+  catch(e){status('Could not reach GitHub. Try again.',true)}
+};
+
+async function signIn(candidate,remember){
+  const me=await gh('/user',{auth:candidate});
+  if(String(me.login).toLowerCase()!==OWNER)throw new Error('Only '+OWNER+' can edit this dashboard.');
+  const repo=await gh('/repos/'+REPO,{auth:candidate});
+  if(!repo.permissions?.push)throw new Error('This token does not have write access to '+REPO+'.');
+  const remote=await fetchRemote(candidate);
+  token=candidate;editing=true;sha=remote.sha;dirty=false;conflict=false;
+  store.del(TOKEN_KEY);store.del(TOKEN_KEY,sess);
+  store.set(TOKEN_KEY,token,remember?local:sess);
+  applyRemote(remote.v);
+  const old=readLocal(KEY);legacy=old?normalized(old.state):null;if(legacy&&same(legacy,normalized({done:{'session-0':true}})))legacy=null;
+  document.body.classList.add('editing');
+  status(('✓ Up to date. '+updatedText()).trim());
+  const draft=readLocal(DRAFT_KEY);
+  if(draft){
+    const d=normalized(draft.state);
+    if(same(d,state))store.del(DRAFT_KEY);
+    else if(confirm('You have unpublished changes on this device. Restore them?')){
+      state=d;dirty=true;version++;
+      if(draft.base&&draft.base!==sha){conflict=true;status('Restored your draft, but newer progress has been published since. Overwrite it or sign out to discard the draft.',true)}
+      else status('Restored your unpublished draft. Select Publish changes now to share it.');
+    }else store.del(DRAFT_KEY);
+  }
+  globals();render();syncButtons();
+}
+$('#tokenForm').onsubmit=async e=>{
+  e.preventDefault();
+  const value=$('#token').value.trim();if(!value)return;
+  const msg=$('#tokenStatus');msg.classList.remove('error');msg.textContent='Checking token…';$('#signin').disabled=true;
+  try{await signIn(value,$('#remember').checked);$('#token').value='';msg.textContent='';$('#ownerPanel').open=false}
+  catch(err){msg.classList.add('error');msg.textContent=err.status===401?'GitHub rejected that token.':(err.message||'Sign in failed.')}
+  $('#signin').disabled=false;
+};
+$('#importLegacy').onclick=()=>{if(!legacy||!confirm('Replace the current progress with the copy saved earlier in this browser?'))return;state=normalized(legacy);legacy=null;globals();render();changed()};
+$('#signout').onclick=async()=>{
+  if(dirty&&!conflict)await publish();
+  if(dirty){
+    if(conflict){if(!confirm('Sign out and discard your unpublished changes?'))return;store.del(DRAFT_KEY)}
+    else if(!confirm('Your latest changes were not published. Sign out anyway? They will be kept as a draft on this device.'))return;
+  }
+  clearTimeout(timer);editing=false;token=null;dirty=false;conflict=false;
+  store.del(TOKEN_KEY);store.del(TOKEN_KEY,sess);
+  document.body.classList.remove('editing');$('#backup').value='';$('#backupStatus').textContent='';
+  await loadView();
+};
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-week]');if(b){active=Number(b.dataset.week);$('#search').value='';render()}});
-document.addEventListener('change',e=>{const el=e.target;if(el.dataset.done){state.done[el.dataset.done]=el.checked;save();render()}if(el.dataset.ready!==undefined){state.ready[Number(el.dataset.ready)]=el.checked;save()}});
-document.addEventListener('input',e=>{const el=e.target;let changed=false;if(el.dataset.note){state.notes[el.dataset.note]=el.value;changed=true}for(const [attribute,key,max]of [['score','scores',100],['minutes','minutes',1440]])if(el.dataset[attribute]){let v=el.value;if(v!==''&&Number.isFinite(Number(v))){v=String(Math.max(0,Math.min(max,Number(v))));if(el.value!==v)el.value=v}state[key][el.dataset[attribute]]=v;changed=true}if(el.dataset.global){state.global[el.dataset.global]=el.value;changed=true}if(changed){save();stats()}});
+document.addEventListener('change',e=>{if(!editing)return;const el=e.target;if(el.dataset.done){state.done[el.dataset.done]=el.checked;changed();render()}if(el.dataset.ready!==undefined){state.ready[Number(el.dataset.ready)]=el.checked;changed()}});
+document.addEventListener('input',e=>{if(!editing)return;const el=e.target;let c=false;if(el.dataset.note){state.notes[el.dataset.note]=el.value;c=true}for(const [attribute,key,max]of [['score','scores',100],['minutes','minutes',1440]])if(el.dataset[attribute]){let v=el.value;if(v!==''&&Number.isFinite(Number(v))){v=String(Math.max(0,Math.min(max,Number(v))));if(el.value!==v)el.value=v}state[key][el.dataset[attribute]]=v;c=true}if(el.dataset.global){state.global[el.dataset.global]=el.value;c=true}if(c){changed();stats()}});
 $('#search').addEventListener('input',render);$('#pending').addEventListener('change',render);
-$('#next').onclick=()=>{const t=all.find(t=>!state.done[t.id]);if(!t){$('#saveStatus').textContent='All sessions completed. Review your readiness checklist!';return}active=t.week;$('#search').value='';render();document.getElementById(t.id)?.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#next').onclick=()=>{const t=all.find(t=>!state.done[t.id]);if(!t){status('All sessions completed.');return}active=t.week;$('#search').value='';render();document.getElementById(t.id)?.scrollIntoView({behavior:'smooth',block:'start'})};
 function backup(){return JSON.stringify({version:1,state},null,2)}
 $('#makeBackup').onclick=()=>{$('#backup').value=backup();$('#backupStatus').textContent='Copy this text and keep it somewhere safe.'};
 $('#copyBackup').onclick=async()=>{const box=$('#backup');box.value=backup();try{await navigator.clipboard.writeText(box.value);$('#backupStatus').textContent='Backup copied.'}catch(e){box.focus();box.select();$('#backupStatus').textContent='Select and copy the backup text manually.'}};
-$('#restore').onclick=()=>{try{const v=JSON.parse($('#backup').value);if(!valid(v))throw Error();state=normalized(v.state);globals();save();render();$('#backupStatus').textContent='Progress restored.'}catch(e){$('#backupStatus').textContent='That backup could not be read. Paste a complete backup generated by this dashboard.'}};
-globals();render();save();
+$('#restore').onclick=()=>{if(!editing)return;try{const v=JSON.parse($('#backup').value);if(!valid(v))throw Error();state=normalized(v.state);globals();changed();render();$('#backupStatus').textContent='Progress restored. It will be published shortly.'}catch(e){$('#backupStatus').textContent='That backup could not be read. Paste a complete backup generated by this dashboard.'}};
+
+window.addEventListener('beforeunload',e=>{if(editing&&dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(editing&&dirty&&!conflict)publish();return}
+  if(!editing&&!token&&Date.now()-lastLoad>60000)loadView();
+});
+
+(async()=>{
+  const saved=store.get(TOKEN_KEY)||store.get(TOKEN_KEY,sess);
+  if(saved){
+    try{await signIn(saved,!!store.get(TOKEN_KEY));return}
+    catch(err){if(err.status===401||!err.status&&err.message.startsWith('Only ')){store.del(TOKEN_KEY);store.del(TOKEN_KEY,sess)}}
+  }
+  await loadView();
+})();
 </script>
 </body>
 </html>
